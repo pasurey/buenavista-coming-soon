@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website under construction — BuenaVista Visuals</title>
+<meta name="description" content="BuenaVista Visuals is a photography and film studio. Our website is under construction. Get in touch: sayhellobuenavista@gmail.com">
+<!-- Temporary page: keep it out of search results so Google doesn't store "coming soon" as the studio's listing. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C1C1A">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/nohemi-black.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{ font-family:"Nohemi"; src:url("assets/nohemi-regular.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  @font-face{ font-family:"Nohemi"; src:url("assets/nohemi-semibold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+  @font-face{ font-family:"Nohemi"; src:url("assets/nohemi-black.woff2") format("woff2"); font-weight:900; font-display:swap; }
+
+  :root{
+    --magenta:#E6007E;
+    --bg:#1C1C1A;
+    --text:#FFFFFF;
+    --muted:rgba(255,255,255,0.68);
+    --line:rgba(255,255,255,0.22);
+    --font:"Nohemi","Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column;
+    background:var(--bg); color:var(--text);
+    font-family:var(--font); font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden; position:relative;
+  }
+
+  /* Brand "V" pattern (same tiles as the main site's CTA) + a magenta
+     spotlight that follows the mouse. Touch and reduced-motion devices
+     see only the static pattern. */
+  .bg-pattern,.bg-glow{
+    position:fixed; inset:-10%; pointer-events:none;
+    background-repeat:repeat; background-position:center; background-size:230px 318.16px;
+  }
+  .bg-pattern{ background-image:url("assets/cta-vector-tile-muted.png"); opacity:.07; }
+  .bg-glow{
+    background-image:url("assets/cta-vector-tile-vivid.png");
+    -webkit-mask-image:radial-gradient(circle 220px at var(--mx,50%) var(--my,45%),#000 0%,transparent 72%);
+            mask-image:radial-gradient(circle 220px at var(--mx,50%) var(--my,45%),#000 0%,transparent 72%);
+    opacity:.55;
+  }
+  @media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){ .bg-glow{ display:none; } }
+
+  .page{
+    position:relative; z-index:1; flex:1;
+    width:100%; max-width:1200px; margin:0 auto;
+    padding:40px 24px;
+    display:flex; flex-direction:column; justify-content:space-between; gap:56px;
+  }
+  .logo img{ display:block; height:56px; width:auto; }
+
+  .hero{ max-width:760px; }
+
+  h1{
+    font-weight:900;
+    font-size:clamp(40px,7.5vw,88px);
+    line-height:.95; letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  h1 em{ font-style:normal; color:var(--magenta); }
+
+  .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    height:48px; padding:0 26px; border-radius:999px;
+    font:600 14px/1 var(--font); letter-spacing:.3px; text-decoration:none;
+    transition:background .25s,border-color .25s,color .25s,transform .25s cubic-bezier(.2,0,0,1);
+  }
+  .btn-primary{ background:var(--magenta); color:#fff; }
+  .btn-primary:hover{ transform:translateY(-2px); background:#ff1a92; }
+  .btn:focus-visible{ outline:2px solid var(--magenta); outline-offset:3px; }
+
+  .foot{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;
+    font-size:12px; color:var(--muted);
+    border-top:1px solid rgba(255,255,255,.12); padding-top:20px;
+  }
+  .foot a{ color:var(--text); text-decoration:none; }
+  .foot a:hover{ color:var(--magenta); }
+
+  @media (max-width:560px){
+    .page{ padding:28px 16px; gap:48px; }
+    .logo img{ height:44px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="page">
+    <a class="logo" href="./" aria-label="BuenaVista Visuals">
+      <img src="assets/buenavista-logo-header.png" alt="BuenaVista Visuals" width="1778" height="506">
+    </a>
+
+    <main class="hero">
+      <h1>Website under construction</h1>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:sayhellobuenavista@gmail.com">Get in touch</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>© <span data-year>2026</span> BuenaVista Visuals</span>
+      <a href="mailto:sayhellobuenavista@gmail.com">sayhellobuenavista@gmail.com</a>
+    </footer>
+  </div>
+
+<script>
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* Spotlight follows the mouse with a little easing (mouse devices only). */
+  (function () {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var root = document.documentElement, tx = 0.5, ty = 0.45, x = tx, y = ty, running = false;
+    function tick() {
+      x += (tx - x) * 0.12; y += (ty - y) * 0.12;
+      root.style.setProperty("--mx", (x * 100).toFixed(2) + "%");
+      root.style.setProperty("--my", (y * 100).toFixed(2) + "%");
+      if (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) requestAnimationFrame(tick); else running = false;
+    }
+    window.addEventListener("mousemove", function (e) {
+      /* the glow layer is 120% of the viewport (inset -10%), so map into its box */
+      tx = (e.clientX / innerWidth) * (1 / 1.2) + 0.1 / 1.2 * 1;
+      ty = (e.clientY / innerHeight) * (1 / 1.2) + 0.1 / 1.2 * 1;
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
