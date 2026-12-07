@@ -71,58 +71,12 @@
   }
   h1 em{ font-style:normal; color:var(--magenta); }
 
-  .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; }
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:10px;
-    height:48px; padding:0 26px; border-radius:999px;
-    font:600 14px/1 var(--font); letter-spacing:.3px; text-decoration:none;
-    transition:background .25s,border-color .25s,color .25s,transform .25s cubic-bezier(.2,0,0,1);
-  }
-  .btn-primary{ background:var(--magenta); color:#fff; }
-  .btn-primary:hover{ transform:translateY(-2px); background:#ff1a92; }
-  .btn:focus-visible{ outline:2px solid var(--magenta); outline-offset:3px; }
 
   .foot{
     display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;
     font-size:12px; color:var(--muted);
     border-top:1px solid rgba(255,255,255,.12); padding-top:20px;
   }
-  button.btn{ border:0; cursor:pointer; }
-  button.btn:disabled{ opacity:.6; cursor:wait; transform:none; }
-
-  /* Contact dialog */
-  .contact{
-    margin:auto; width:min(480px,calc(100% - 32px)); max-height:calc(100% - 32px);
-    padding:40px 32px 32px; border:1px solid rgba(255,255,255,.12); border-radius:24px;
-    background:#232321; color:var(--text); font-family:var(--font);
-    box-shadow:0 28px 80px -24px rgba(0,0,0,.8);
-  }
-  .contact::backdrop{ background:rgba(10,10,9,.82); }
-  .contact[open]{ animation:pop .25s cubic-bezier(.2,0,0,1); }
-  @keyframes pop{ from{ opacity:0; transform:translateY(12px) scale(.98);} to{ opacity:1; transform:none;} }
-  @media (prefers-reduced-motion:reduce){ .contact[open]{ animation:none; } }
-  .contact h2{ font-weight:900; font-size:28px; line-height:1.1; margin-bottom:20px; }
-  .contact form{ display:flex; flex-direction:column; gap:14px; }
-  .contact label{ display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted); }
-  .contact input,.contact textarea{
-    font:400 15px/1.4 var(--font); color:var(--text);
-    background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:12px;
-    padding:12px 14px; resize:vertical;
-  }
-  .contact input:focus,.contact textarea:focus{ outline:none; border-color:var(--magenta); }
-  .contact textarea::placeholder{ color:rgba(255,255,255,.35); }
-  .contact .btn{ align-self:flex-start; margin-top:6px; }
-  .contact-note{ font-size:12px; color:var(--muted); }
-  .contact-status{ font-size:13px; color:#ff6fb3; }
-  .contact-done p{ color:var(--muted); margin-bottom:24px; }
-  .contact-close{
-    position:absolute; top:14px; right:14px; width:40px; height:40px; border:0; border-radius:999px;
-    background:rgba(255,255,255,.08); color:var(--text); cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .contact-close:hover{ background:rgba(255,255,255,.18); }
-  .contact-close svg{ width:18px; height:18px; }
-  .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
 
   /* Mobile: everything centred */
   @media (max-width:560px){
@@ -130,7 +84,6 @@
     .logo{ align-self:center; }
     .logo img{ height:60px; }
     .hero{ text-align:center; margin:0 auto; }
-    .actions{ justify-content:center; }
     .foot{ justify-content:center; text-align:center; }
   }
 </style>
@@ -146,9 +99,6 @@
 
     <main class="hero">
       <h1>Website under construction</h1>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="open-contact" aria-haspopup="dialog">Get in touch</button>
-      </div>
     </main>
 
     <footer class="foot">
@@ -156,69 +106,8 @@
     </footer>
   </div>
 
-  <!-- Contact form: sent to the studio's inbox through FormSubmit, like the main site's Contact page. -->
-  <dialog class="contact" id="contact" aria-labelledby="contact-title">
-    <button type="button" class="contact-close" id="close-contact" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
-    </button>
-    <form id="contact-form" action="https://formsubmit.co/sayhellobuenavista@gmail.com" method="POST">
-      <h2 id="contact-title">Get in touch</h2>
-      <input type="hidden" name="_subject" value="New message: BuenaVista Visuals coming-soon page">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <label>Name<input name="name" type="text" required autocomplete="name" autofocus></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Message<textarea name="message" rows="4" required placeholder="Tell us about your project"></textarea></label>
-      <p class="contact-note">We'll only use your details to reply to your message.</p>
-      <button type="submit" class="btn btn-primary">Send message</button>
-      <p class="contact-status" id="contact-error" role="alert" hidden>Sorry, your message couldn't be sent. Please try again in a moment.</p>
-    </form>
-    <div class="contact-done" id="contact-done" hidden>
-      <h2>Thank you!</h2>
-      <p>Your message is on its way. We'll get back to you soon.</p>
-      <button type="button" class="btn btn-primary" id="done-contact">Close</button>
-    </div>
-  </dialog>
-
 <script>
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
-  /* Contact dialog: opens from "Get in touch"; closes with ×, Escape
-     (built into <dialog>), or a click outside the box. The message is
-     sent in the background through FormSubmit so the visitor stays here. */
-  (function () {
-    var dlg = document.getElementById("contact");
-    var form = document.getElementById("contact-form");
-    var done = document.getElementById("contact-done");
-    var err = document.getElementById("contact-error");
-    var send = form.querySelector('button[type="submit"]');
-    function reset() { form.hidden = false; done.hidden = true; err.hidden = true; send.disabled = false; send.textContent = "Send message"; }
-    document.getElementById("open-contact").addEventListener("click", function () {
-      reset();
-      if (typeof dlg.showModal === "function") dlg.showModal(); else window.location.href = "mailto:sayhellobuenavista@gmail.com";
-    });
-    document.getElementById("close-contact").addEventListener("click", function () { dlg.close(); });
-    document.getElementById("done-contact").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) {
-      if (e.target !== dlg) return;            /* only the backdrop area, never the box contents */
-      var r = dlg.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      err.hidden = true; send.disabled = true; send.textContent = "Sending…";
-      fetch("https://formsubmit.co/ajax/sayhellobuenavista@gmail.com", {
-        method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form)
-      })
-        .then(function (res) { return res.json().then(function (d) { return res.ok && String(d.success) === "true"; }); })
-        .catch(function () { return false; })
-        .then(function (ok) {
-          send.disabled = false; send.textContent = "Send message";
-          if (ok) { form.reset(); form.hidden = true; done.hidden = false; }
-          else { err.hidden = false; }
-        });
-    });
-  })();
 
   /* Spotlight follows the mouse with a little easing (mouse devices only). */
   (function () {
